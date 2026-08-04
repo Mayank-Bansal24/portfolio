@@ -19,7 +19,7 @@ export default function Contact() {
           Get In <span className="accent">Touch</span>
         </h2>
         <p className="section-sub">
-          Open to backend, AI/data engineering, and distributed systems roles. Response time under 24 hours.
+          Open to backend, AI/data engineering, and distributed systems roles. Remote only. Response time under 24 hours.
         </p>
 
         <div className="contact-links">

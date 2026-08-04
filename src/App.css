@@ -126,6 +126,18 @@ strong { font-weight: 600; color: var(--text); }
   0%,100% { opacity: 1; }
   50%      { opacity: 0.4; }
 }
+.status-remote {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-md);
+  background: var(--accent-lo);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
 
 .hamburger {
   display: none;
@@ -483,17 +495,33 @@ strong { font-weight: 600; color: var(--text); }
   align-items: start;
 }
 .about-lead {
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text-2);
   line-height: 1.7;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
-.about-body {
-  font-size: 0.9rem;
-  color: var(--dim);
-  line-height: 1.8;
-  margin-bottom: 0.9rem;
+.about-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.about-highlights li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.about-highlights li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
 }
 .chips {
   display: flex;
@@ -687,6 +715,7 @@ strong { font-weight: 600; color: var(--text); }
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 0.6rem;
+  min-height: 3.8rem;
 }
 .proj-title-row {
   display: flex;
@@ -789,6 +818,29 @@ strong { font-weight: 600; color: var(--text); }
 }
 .pm { font-size: 0.73rem; color: var(--muted); display: flex; align-items: center; gap: 0.35rem; }
 .pm-dot { color: var(--accent); font-size: 0.45rem; }
+
+.proj-desc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.proj-desc-list li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.proj-desc-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
 
 /* ─── SKILLS ─────────────────────────────────────────────── */
 .skills-grid {

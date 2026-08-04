@@ -51,6 +51,7 @@ export default function Navbar() {
       <div className="nav-status">
         <span className="status-dot"></span>
         <span className="status-text">Open to opportunities</span>
+        <span className="status-remote">Remote</span>
       </div>
       <button
         className={`hamburger ${menuOpen ? 'open' : ''}`}

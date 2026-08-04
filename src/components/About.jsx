@@ -48,21 +48,17 @@ export default function About() {
         <div className="about-grid">
           <div className={`about-left reveal ${inView ? 'visible' : ''}`} ref={ref}>
             <h2 className="section-title">Background &amp; <span className="accent">Expertise</span></h2>
-            <p className="section-sub">IIT Mandi CS graduate, competitive programmer, backend engineer.</p>
+            <p className="section-sub">B.Tech CSE · IIT Mandi · Minor in Management · CGPA 8.17</p>
             <p className="about-lead">
-              I build backend systems — distributed, data-heavy, and intended to run in
-              production. B.Tech CSE from <strong>IIT Mandi</strong> with a Minor in Management.
+              Senior Software Engineer at <strong>Nucleus Software</strong> with 2 years
+              building production systems for financial services.
             </p>
-            <p className="about-body">
-              At <strong>Nucleus Software</strong>, I've shipped a Low-Code Integration
-              Platform that cut a 60-day process to <strong>3 hours</strong>, a production
-              RAG chatbot with LangChain and Milvus, and a real-time data lakehouse using
-              Kafka, Spark, and Apache Iceberg.
-            </p>
-            <p className="about-body">
-              Active competitive programmer — <strong>Codeforces Specialist (1514)</strong>,{' '}
-              <strong>CodeChef 4★ (1809)</strong>, ICPC Asia Amritapuri Pre-Regionals 2022.
-            </p>
+            <ul className="about-highlights">
+              <li>Shipped <strong>AskNucleus</strong> — multi-agent AI platform serving 1,500+ users at 99% uptime</li>
+              <li>Built a Low-Code Integration Platform that cut 60-day cycles to <strong>3 hours</strong></li>
+              <li>Architected real-time data lakehouses with Kafka, Spark, and Apache Iceberg</li>
+              <li><strong>Codeforces Specialist (1514)</strong> · <strong>CodeChef 4★ (1809)</strong> · ICPC Pre-Regionals 2022</li>
+            </ul>
             <div className="chips">
               {chips.map(c => <span key={c} className="chip">{c}</span>)}
             </div>

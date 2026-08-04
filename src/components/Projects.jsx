@@ -35,7 +35,7 @@ function ProjectCard({ proj }) {
         <div className="proj-top">
           <div className="proj-title-row">
             <h3 className="proj-name">{proj.title}</h3>
-            {proj.atWork && <span className="proj-at-work">Professional</span>}
+            {proj.atWork && <span className="proj-at-work">{proj.workLabel || 'Professional'}</span>}
           </div>
           <div className="proj-actions-row">
             {proj.video && (
@@ -52,7 +52,13 @@ function ProjectCard({ proj }) {
             )}
           </div>
         </div>
-        <p className="proj-desc">{proj.desc}</p>
+        {Array.isArray(proj.desc) ? (
+          <ul className="proj-desc-list">
+            {proj.desc.map((point, i) => <li key={i}>{point}</li>)}
+          </ul>
+        ) : (
+          <p className="proj-desc">{proj.desc}</p>
+        )}
         <div className="proj-tags">
           {proj.tags.map(t => <span key={t}>{t}</span>)}
         </div>
