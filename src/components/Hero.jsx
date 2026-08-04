@@ -92,8 +92,8 @@ export default function Hero() {
           <span className="hero-cursor">|</span>
         </div>
         <p className="hero-sub">
-          Backend engineer with 2 years at Nucleus Software — shipping production RAG
-          pipelines, event-driven microservices, and real-time data lakehouses.
+          Senior Software Engineer with 2 years at Nucleus Software — shipping production AI platforms,
+          event-driven microservices, and real-time data lakehouses.
           IIT Mandi CS graduate and competitive programmer.
         </p>
         <div className="hero-actions">
