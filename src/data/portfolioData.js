@@ -113,7 +113,7 @@ export const projects = [
     video: null,
   },
   {
-    id: "datalake",
+    id: "enterprise-data-lake",
     title: "Enterprise Data Lake",
     atWork: false,
     desc: [
