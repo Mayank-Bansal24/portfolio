@@ -37,7 +37,7 @@ export default function About() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   const chips = [
-    'Distributed Systems', 'AI / LLM Engineering', 'Real-time Pipelines',
+    'Distributed Systems', 'AI / LLM Engineering', 'Streaming Data Pipelines',
     'Competitive Programming', 'Enterprise Architecture', 'IIT Mandi',
   ];
 
@@ -54,9 +54,9 @@ export default function About() {
               building production systems for financial services.
             </p>
             <ul className="about-highlights">
-              <li>Shipped <strong>AskNucleus</strong> — multi-agent AI platform serving 1,500+ users at 99% uptime</li>
-              <li>Built a Low-Code Integration Platform that cut 60-day cycles to <strong>3 hours</strong></li>
-              <li>Architected real-time data lakehouses with Kafka, Spark, and Apache Iceberg</li>
+              <li>Shipped <strong>Production 7-Node LangGraph Multi-Agent AI Platform</strong> serving 1,500+ active users at 99% uptime</li>
+              <li>Built a Low-Code Integration Platform that cut 60-day cycles to <strong>under 3 hours</strong></li>
+              <li>Architected streaming data lakehouses with Kafka, Spark, and Apache Iceberg</li>
               <li><strong>Codeforces Specialist (1514)</strong> · <strong>CodeChef 4★ (1809)</strong> · ICPC Pre-Regionals 2022</li>
             </ul>
             <div className="chips">

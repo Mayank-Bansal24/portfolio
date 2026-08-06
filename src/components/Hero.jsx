@@ -93,7 +93,7 @@ export default function Hero() {
         </div>
         <p className="hero-sub">
           Senior Software Engineer with 2 years at Nucleus Software — shipping production AI platforms,
-          event-driven microservices, and real-time data lakehouses.
+          event-driven microservices, and streaming data lakehouses.
           IIT Mandi CS graduate and competitive programmer.
         </p>
         <div className="hero-actions">
