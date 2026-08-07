@@ -50,7 +50,7 @@ export const experience = [
     items: [
       {
         title: "Production 7-Node LangGraph Multi-Agent AI Platform",
-        desc: "Designed and shipped a 7-node LangGraph pipeline (input_guard → LLM classifier → SVM router → specialist agents → guardrail) serving 1,500+ active users at 99% uptime. BAAI BGE embeddings on Milvus index 10,000+ enterprise documents across 8 product modules including RAG chat, document Q&A, Jira, HR ops, GST reconciliation, and RFP automation.",
+        desc: "Designed and shipped a 7-node LangGraph pipeline (input_guard → LLM classifier → SVM router → specialist agents → guardrail) serving 1,500+ active users at 99% uptime. BAAI BGE embeddings on Milvus index 10,000+ enterprise datapoints across 8 product modules including RAG chat, document Q&A, Jira, HR ops, GST reconciliation, and RFP automation.",
         tags: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "OpenShift"],
       },
       {
@@ -104,11 +104,11 @@ export const projects = [
     desc: [
       "7-node LangGraph pipeline: input guard → classifier → SVM router → specialist agents → guardrail",
       "1,500+ active users, 99% uptime across 8 modules (RAG, Jira, HR, GST, RFP, VoC, dev tools)",
-      "BAAI BGE embeddings + Milvus over 10K+ docs — ~2.5s query latency, 30-50 tok/s SSE",
+      "BAAI BGE embeddings + Milvus over 10,000+ datapoints — ~2.5s query latency, 30-50 tok/s SSE",
       "Multi-layer safety: 14 injection patterns, SVM intent routing, LLM output guardrail",
     ],
     tags: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "Next.js", "PostgreSQL", "Redis", "OpenShift", "Keycloak", "OpenTelemetry"],
-    metrics: ["1,500+ Active Users", "99% Uptime", "10K+ Docs Indexed", "8 Modules"],
+    metrics: ["1,500+ Active Users", "99% Uptime", "10K+ Datapoints", "8 Modules"],
     github: null,
     video: null,
   },
