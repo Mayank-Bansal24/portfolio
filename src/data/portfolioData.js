@@ -49,6 +49,11 @@ export const experience = [
     badgeClass: "nucleus",
     items: [
       {
+        title: "End-to-End CDC Architecture & Data Handling (Oracle → DMS → Kafka → StarRocks)",
+        desc: "Architected a high-throughput streaming CDC ingestion pipeline streaming enterprise Oracle transactions through AWS DMS and Kafka into StarRocks OLAP tables. Ingested micro-batches of up to 50 MB / 50,000 records across 10 concurrent worker threads, routing events via primary-key hashing and parsing microsecond commit timestamps (dms_seq) with StarRocks merge_condition to guarantee deterministic row ordering and prevent stale-data overwrites. Eliminated 100% of read/lock contention on source Oracle OLTP database by offloading CDC to asynchronous log-reading; engineered an unconditional fail-fast concurrency model with atomic Kafka checkpointing for strict at-least-once delivery with 0 offset drift.",
+        tags: ["Oracle", "AWS DMS", "Kafka", "StarRocks", "CDC", "OLAP"],
+      },
+      {
         title: "Production 7-Node LangGraph Multi-Agent AI Platform",
         desc: "Designed and shipped a 7-node LangGraph pipeline (input_guard → LLM classifier → SVM router → specialist agents → guardrail) serving 1,500+ active users at 99% uptime. BAAI BGE embeddings on Milvus index 10,000+ enterprise datapoints across 8 product modules including RAG chat, document Q&A, Jira, HR ops, GST reconciliation, and RFP automation.",
         tags: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "OpenShift"],
@@ -67,11 +72,6 @@ export const experience = [
         title: "Event-Driven Microservices",
         desc: "Apache Kafka + Avro for schema-governed inter-service communication with stateful Kafka Streams pipelines. Reduced end-to-end communication latency by 25% across distributed financial services.",
         tags: ["Kafka", "Avro", "Java", "Spring Boot", "Microservices"],
-      },
-      {
-        title: "End-to-End CDC Architecture & Data Handling (Oracle → DMS → Kafka → StarRocks)",
-        desc: "Architected a high-throughput streaming CDC ingestion pipeline streaming enterprise Oracle transactions through AWS DMS and Kafka into StarRocks OLAP tables. Ingested micro-batches of up to 50 MB / 50,000 records across 10 concurrent worker threads, routing events via primary-key hashing and parsing microsecond commit timestamps (dms_seq) with StarRocks merge_condition to guarantee deterministic row ordering and prevent stale-data overwrites. Eliminated 100% of read/lock contention on source Oracle OLTP database by offloading CDC to asynchronous log-reading; engineered an unconditional fail-fast concurrency model with atomic Kafka checkpointing for strict at-least-once delivery with 0 offset drift.",
-        tags: ["Oracle", "AWS DMS", "Kafka", "StarRocks", "CDC", "OLAP"],
       },
     ],
   },
