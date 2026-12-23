@@ -119,8 +119,8 @@ export const featuredProject = {
   id: "enterprise-data-lake",
   color: "yellow",
   title: "Enterprise Data Lake",
-  result: "15 Docker services, from change capture to dashboard",
-  desc: "A complete data platform you can read end to end. A stateful lifecycle engine tracks more than 10 domain state transitions along the way.",
+  result: "17 Docker services, from change capture to dashboard",
+  desc: "A complete loan data platform you can read end to end. The ETL tracks Iceberg snapshots, so each run processes only what changed, and deletes in PostgreSQL carry through to the lake.",
   routeLabel: "The full pipeline",
   route: [
     { name: "PostgreSQL", detail: "The write-ahead log is the source of every change." },
@@ -128,18 +128,18 @@ export const featuredProject = {
     { name: "Kafka", detail: "Runs in KRaft mode and carries the change events." },
     { name: "PySpark", detail: "Processes the events and writes them to Iceberg." },
     { name: "Iceberg", detail: "Bronze, silver and gold tables on MinIO, with a Nessie catalog." },
-    { name: "StarRocks", detail: "Serves sub-second queries to a FastAPI backend and a Streamlit and Plotly dashboard." },
+    { name: "StarRocks", detail: "Queries the Iceberg tables directly for ad-hoc SQL, with Superset on top. A Next.js dashboard reads the gold tables through FastAPI." },
   ],
   github: "https://github.com/Mayank-Bansal24/Datalake",
-  tools: ["PySpark", "Kafka", "Debezium", "Iceberg", "Nessie", "StarRocks", "FastAPI", "Docker"],
+  tools: ["PySpark", "Kafka", "Debezium", "Iceberg", "Nessie", "StarRocks", "FastAPI", "Next.js", "Superset", "Docker"],
 };
 
 export const projects = [
   {
     id: "backup",
     title: "Backup Utility",
-    desc: "A C++ command-line tool that reads Git commit metadata and transfers only the files that changed. You choose the scope and retention, and backups are encrypted in Firebase with conflict resolution and restore.",
-    tools: ["C++", "Firebase", "Git"],
+    desc: "A team project: a Git-style backup tool for Linux that tracks changed files, saves versions with commit messages and restores any of them. I worked mainly on the Firebase upload and restore.",
+    tools: ["C++", "Python", "Firebase"],
     github: "https://github.com/Mayank-Bansal24/Backup_utility",
     video: asset("backup_utility_demo.mp4"),
     poster: asset("poster-backup.webp"),

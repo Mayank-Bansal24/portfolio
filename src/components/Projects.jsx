@@ -33,7 +33,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section wrap">
       <div className="section-head">
-        <h2>Personal projects</h2>
+        <h2>Projects</h2>
         <p>The code for each is on GitHub, and three have a recorded demo.</p>
       </div>
 
