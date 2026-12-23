@@ -10,7 +10,6 @@ Personal portfolio site. Built with Vite + React, deployed to GitHub Pages.
 
 - **Framework:** Vite + React 18
 - **Styling:** Vanilla CSS (CSS custom properties)
-- **Animations:** CSS transitions + Intersection Observer
 - **Deployment:** GitHub Actions → GitHub Pages
 
 ---
@@ -57,7 +56,9 @@ src/
   resources/      # Source assets
 public/
   *.mp4           # Demo videos (served as-is)
-  profilepic.jpeg
+  poster-*.webp   # Still frames shown before a demo plays
+  hero.webp       # Hero photo, cropped from profilepic.jpeg
+  profilepic.jpeg # Original photo, used for link previews
 .github/
   workflows/
     deploy.yml    # Build + deploy pipeline

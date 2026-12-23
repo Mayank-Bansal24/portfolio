@@ -1,283 +1,189 @@
 const env = import.meta.env;
+const asset = (file) => `${env.BASE_URL}${file}`;
 
 export const personal = {
   name: "Mayank Bansal",
-  role: "Senior Software Engineer",
-  company: "Nucleus Software Exports Ltd.",
-  location: "Noida, India",
+  headline: "Mayank Bansal builds data platforms and AI platforms.",
+  summary:
+    "Senior Software Engineer at Nucleus Software, building for financial services. My replication platform keeps StarRocks in step with live Oracle databases, and my AI platform serves 1,500+ active users.",
+  availability: "Open to remote data platform, AI platform and backend roles. I reply within 24 hours.",
+  photo: asset("hero.webp"),
   email:      env.VITE_EMAIL      || "bansalmk24@gmail.com",
   phone:      env.VITE_PHONE      || "+91-9636993445",
   github:     env.VITE_GITHUB     || "https://github.com/Mayank-Bansal24",
   linkedin:   env.VITE_LINKEDIN   || "https://www.linkedin.com/in/mayank-bansal-395067228/",
   codeforces: env.VITE_CODEFORCES || "https://codeforces.com/profile/Mayank_Bansal",
-  summary: "Senior Software Engineer at Nucleus Software with 2 years of experience building production AI platforms, streaming data lakehouses, and distributed backend systems for the financial services domain.",
-  typewriterWords: [
-    "production AI platforms.",
-    "streaming data lakehouses.",
-    "multi-agent LLM systems.",
-    "event-driven microservices.",
-    "low-code integration engines.",
-    "distributed financial systems.",
+  codechef:   env.VITE_CODECHEF   || "https://www.codechef.com/users/mayank_2402",
+};
+
+export const job = {
+  company: "Nucleus Software",
+  companyUrl: env.VITE_NUCLEUS_LINKEDIN || "https://in.linkedin.com/company/nucleus-software-exports-limited",
+  role: "Senior Software Engineer",
+  period: "July 2024 to present",
+  location: "Noida, India",
+};
+
+/*
+  Work systems. Optional fields:
+    route:    ordered stages, shown as clickable blocks (`wide` gives a stage more room)
+    failures: what the system does when something goes wrong
+    half:     share a row with the next half-width system
+  color: yellow | blue | green | orange
+*/
+export const systems = [
+  {
+    id: "cdc",
+    color: "blue",
+    title: "Oracle to StarRocks replication",
+    result: "Many tables in one service, and no data lost in a crash",
+    desc: "My most recent project: a loader that keeps StarRocks continuously in step with Oracle, from the first full load through every later insert, update and delete. It ships with tools that compare row counts and generate the StarRocks table scripts, and it deploys to Kubernetes or OpenShift.",
+    routeLabel: "The path of one change",
+    route: [
+      { name: "Oracle", detail: "Changes are read asynchronously from the log, so the live database carries no extra read or lock contention." },
+      { name: "AWS DMS", detail: "Publishes each change as a JSON message, with the event time that later decides which version of a row is newest." },
+      { name: "Kafka", detail: "One topic per table. Offsets are committed only after StarRocks confirms the load, and more pods can share the work up to the number of partitions." },
+      { name: "Shared buffer", detail: "Merges events for the same key, so a row changed five times is written once. Batches reach up to 50 MB or 50,000 records." },
+      { name: "Bulk load", detail: "Loads up to 10 tables at the same time over HTTP. The same batch always gets the same label, so repeating it is safe." },
+      { name: "StarRocks", detail: "Newest version wins: a merge condition on dms_seq ignores any upsert older than the row already there." },
+    ],
+    failures: [
+      { problem: "A message is malformed", response: "It goes to a dead letter topic with the reason, and loading continues." },
+      { problem: "StarRocks rejects some rows", response: "The good rows load. The rejected ones go to the dead letter topic." },
+      { problem: "StarRocks falls behind Kafka", response: "Reading pauses and resumes automatically, without leaving the consumer group." },
+      { problem: "A load still fails after retries", response: "The loader stops without committing. After a restart, Kafka sends the data again." },
+    ],
+    tools: ["Oracle", "AWS DMS", "Kafka", "StarRocks", "Docker", "Kubernetes", "OpenShift"],
+  },
+  {
+    id: "agents",
+    color: "yellow",
+    title: "Multi-agent AI platform",
+    result: "1,500+ active users at 99% uptime",
+    desc: "A 7-node LangGraph pipeline that sends each question to the right specialist agent. BGE embeddings in Milvus index more than 10,000 enterprise datapoints, with query latency around 2.5 seconds. Agents query databases through MCP tools, and OpenTelemetry traces every step.",
+    routeLabel: "The main path through the graph",
+    route: [
+      { name: "Input guard", detail: "A rule-based check that screens every message against 14 prompt-injection patterns." },
+      { name: "LLM classifier", detail: "Classifies the request before it is routed." },
+      { name: "SVM router", detail: "Uses the detected intent to choose which specialist agent takes over." },
+      { name: "Specialist agents", wide: true, detail: "Eight product modules, including RAG chat, document Q&A, Jira, HR operations, GST reconciliation and RFP automation." },
+      { name: "Guardrail", detail: "An LLM guardrail checks the output. Answers stream over SSE at 30 to 50 tokens per second." },
+    ],
+    tools: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "Next.js", "PostgreSQL", "Redis", "OpenShift", "Keycloak", "OpenTelemetry"],
+  },
+  {
+    id: "lakehouse",
+    color: "orange",
+    half: true,
+    title: "Streaming data lakehouse",
+    result: "Sub-second queries over streaming financial data",
+    desc: "Spark Structured Streaming refines Kafka events through bronze, silver and gold Iceberg tables on MinIO, and StarRocks serves the analytical queries.",
+    tools: ["Kafka", "Spark", "Iceberg", "StarRocks", "MinIO", "Debezium"],
+  },
+  {
+    id: "events",
+    color: "green",
+    half: true,
+    title: "Event-driven microservices",
+    result: "End-to-end latency down 25%",
+    desc: "Services exchange schema-governed Avro messages over Kafka, with stateful Kafka Streams pipelines and automated tests in JUnit 5 and Mockito.",
+    tools: ["Kafka", "Avro", "Java", "Spring Boot", "JUnit 5", "Mockito"],
+  },
+];
+
+// One quiet line under the work panels.
+export const inDevelopment =
+  "Also in development: a low-code API integration platform, built with Apache Camel, AtlasMap and Spring Boot.";
+
+export const internship = {
+  company: "ODE Holdings",
+  companyUrl: env.VITE_ODE_LINKEDIN || "https://www.linkedin.com/company/opendataeconomy/",
+  certificate: env.VITE_ODE_CERTIFICATE || "https://drive.google.com/file/d/14v5OOkyp_0LQwAv1bQSDkmb0oHFyZJ4o/view?usp=sharing",
+  role: "Software Development Intern",
+  period: "January to June 2023",
+  items: [
+    {
+      title: "Privacy data access",
+      desc: "Serverless APIs that let people query, retrieve and revoke the personal data third-party platforms hold on them, with contract-level access policies.",
+      tools: ["AWS Lambda", "API Gateway", "DynamoDB", "JSON-RPC"],
+    },
+    {
+      title: "Data awareness graph",
+      desc: "User data, platforms and permissions modelled as one traversable knowledge graph, with quizzes and badges that teach people where their data goes.",
+      tools: ["Knowledge graph", "Graph DB"],
+    },
   ],
 };
 
-export const education = {
-  institution: "Indian Institute of Technology, Mandi",
-  location: "Himachal Pradesh, India",
-  degree: "B.Tech, Computer Science and Engineering",
-  minor: "Minor in Management",
-  cgpa: "8.17",
-  period: "August 2020 — June 2024",
+export const featuredProject = {
+  id: "enterprise-data-lake",
+  color: "yellow",
+  title: "Enterprise Data Lake",
+  result: "15 Docker services, from change capture to dashboard",
+  desc: "A complete data platform you can read end to end. A stateful lifecycle engine tracks more than 10 domain state transitions along the way.",
+  routeLabel: "The full pipeline",
+  route: [
+    { name: "PostgreSQL", detail: "The write-ahead log is the source of every change." },
+    { name: "Debezium", detail: "Turns write-ahead log entries into change events." },
+    { name: "Kafka", detail: "Runs in KRaft mode and carries the change events." },
+    { name: "PySpark", detail: "Processes the events and writes them to Iceberg." },
+    { name: "Iceberg", detail: "Bronze, silver and gold tables on MinIO, with a Nessie catalog." },
+    { name: "StarRocks", detail: "Serves sub-second queries to a FastAPI backend and a Streamlit and Plotly dashboard." },
+  ],
+  github: "https://github.com/Mayank-Bansal24/Datalake",
+  tools: ["PySpark", "Kafka", "Debezium", "Iceberg", "Nessie", "StarRocks", "FastAPI", "Docker"],
 };
-
-export const stats = [
-  { value: 99.7, unit: "%",  label: "Integration Time Reduction", detail: "60 days → under 3 hours",      decimals: 1 },
-  { value: 1500, unit: "+",  label: "Platform Users",             detail: "Multi-Agent AI · 99% uptime",  decimals: 0 },
-  { value: 25,   unit: "%",  label: "Latency Reduction",          detail: "Kafka event-driven arch.",      decimals: 0 },
-  { value: 90,   unit: "%+", label: "Faster Client Onboarding",   detail: "Low-code platform impact",      decimals: 0 },
-];
-
-export const experience = [
-  {
-    id: "nucleus",
-    role: "Senior Software Engineer",
-    company: "Nucleus Software Exports Ltd.",
-    companyUrl: env.VITE_NUCLEUS_LINKEDIN || "https://in.linkedin.com/company/nucleus-software-exports-limited",
-    period: "July 2024 — Present",
-    current: true,
-    badgeChar: "N",
-    badgeClass: "nucleus",
-    items: [
-      {
-        title: "End-to-End CDC Architecture & Data Handling (Oracle → DMS → Kafka → StarRocks)",
-        desc: "Architected a high-throughput streaming CDC ingestion pipeline streaming enterprise Oracle transactions through AWS DMS and Kafka into StarRocks OLAP tables. Ingested micro-batches of up to 50 MB / 50,000 records across 10 concurrent worker threads, routing events via primary-key hashing and parsing microsecond commit timestamps (dms_seq) with StarRocks merge_condition to guarantee deterministic row ordering and prevent stale-data overwrites. Eliminated 100% of read/lock contention on source Oracle OLTP database by offloading CDC to asynchronous log-reading; engineered an unconditional fail-fast concurrency model with atomic Kafka checkpointing for strict at-least-once delivery with 0 offset drift.",
-        tags: ["Oracle", "AWS DMS", "Kafka", "StarRocks", "CDC", "OLAP"],
-      },
-      {
-        title: "Production 7-Node LangGraph Multi-Agent AI Platform",
-        desc: "Designed and shipped a 7-node LangGraph pipeline (input_guard → LLM classifier → SVM router → specialist agents → guardrail) serving 1,500+ active users at 99% uptime. BAAI BGE embeddings on Milvus index 10,000+ enterprise datapoints across 8 product modules including RAG chat, document Q&A, Jira, HR ops, GST reconciliation, and RFP automation.",
-        tags: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "OpenShift"],
-      },
-      {
-        title: "Low-Code API Integration Platform",
-        desc: "Visual workflow engine with runtime schema-driven field mapping via Apache Camel + AtlasMap — new integrations configured without code redeployment. Cut integration time from 60 days → under 3 hours, accelerated client onboarding by >90%, and enabled zero-downtime legacy migrations.",
-        tags: ["Apache Camel", "AtlasMap", "Groovy", "Spring Boot"],
-      },
-      {
-        title: "Streaming Data Lakehouse",
-        desc: "Medallion architecture (Bronze→Silver→Gold) with Kafka + Spark Structured Streaming + Apache Iceberg on MinIO. StarRocks as OLAP engine for sub-second analytical queries over large-scale streaming financial datasets.",
-        tags: ["Kafka", "Spark", "Iceberg", "StarRocks", "MinIO", "Debezium"],
-      },
-      {
-        title: "Event-Driven Microservices",
-        desc: "Apache Kafka + Avro for schema-governed inter-service communication with stateful Kafka Streams pipelines. Reduced end-to-end communication latency by 25% across distributed financial services.",
-        tags: ["Kafka", "Avro", "Java", "Spring Boot", "Microservices"],
-      },
-    ],
-  },
-  {
-    id: "ode",
-    role: "Software Development Intern",
-    company: "ODE Holdings, Inc.",
-    companyUrl: env.VITE_ODE_LINKEDIN   || "https://www.linkedin.com/company/opendataeconomy/",
-    certificate: env.VITE_ODE_CERTIFICATE || "https://drive.google.com/file/d/14v5OOkyp_0LQwAv1bQSDkmb0oHFyZJ4o/view?usp=sharing",
-    period: "January 2023 — June 2023",
-    current: false,
-    badgeChar: "O",
-    badgeClass: "ode",
-    items: [
-      {
-        title: "Privacy Data Access Framework",
-        desc: "Built serverless backend APIs on AWS (Lambda, API Gateway, DynamoDB) enabling users to query, retrieve, and revoke personal data from third-party platforms with contract-level access policies.",
-        tags: ["AWS Lambda", "API Gateway", "DynamoDB", "JSON-RPC"],
-      },
-      {
-        title: "Graph-Based Data Awareness Platform",
-        desc: "Modelled user data, platform entities, and access permissions as a traversable knowledge graph. Built interactive quizzes with progressive badge-based rewards to drive user data literacy.",
-        tags: ["Knowledge Graph", "Graph DB", "Gamification", "Backend"],
-      },
-    ],
-  },
-];
 
 export const projects = [
   {
-    id: "multi-agent-ai",
-    title: "Production 7-Node LangGraph Multi-Agent AI Platform",
-    atWork: true,
-    workLabel: "Built at Nucleus Software",
-    desc: [
-      "7-node LangGraph pipeline: input guard → classifier → SVM router → specialist agents → guardrail",
-      "1,500+ active users, 99% uptime across 8 modules (RAG, Jira, HR, GST, RFP, VoC, dev tools)",
-      "BAAI BGE embeddings + Milvus over 10,000+ datapoints — ~2.5s query latency, 30-50 tok/s SSE",
-      "Multi-layer safety: 14 injection patterns, SVM intent routing, LLM output guardrail",
-    ],
-    tags: ["LangChain", "LangGraph", "MCP", "Milvus", "FastAPI", "Next.js", "PostgreSQL", "Redis", "OpenShift", "Keycloak", "OpenTelemetry"],
-    metrics: ["1,500+ Active Users", "99% Uptime", "10K+ Datapoints", "8 Modules"],
-    github: null,
-    video: null,
-  },
-  {
-    id: "cdc-pipeline",
-    title: "End-to-End CDC Architecture & Data Handling (Oracle → DMS → Kafka → StarRocks)",
-    atWork: true,
-    workLabel: "Built at Nucleus Software",
-    desc: [
-      "High-throughput streaming CDC ingestion pipeline routing enterprise Oracle transactions through AWS DMS and Kafka into StarRocks OLAP tables",
-      "Ingested micro-batches up to 50 MB / 50,000 records across 10 concurrent worker threads via primary-key hashing",
-      "Parsed microsecond commit timestamps (dms_seq) with StarRocks merge_condition to guarantee deterministic row ordering and prevent stale-data overwrites",
-      "Eliminated 100% of read/lock contention on source Oracle OLTP; built fail-fast concurrency with atomic Kafka checkpointing (strict at-least-once delivery, 0 offset drift)",
-    ],
-    tags: ["Oracle", "AWS DMS", "Kafka", "StarRocks", "CDC", "OLAP", "Distributed Systems"],
-    metrics: ["50 MB / 50K Records", "10 Worker Threads", "0 Offset Drift", "Zero OLTP Contention"],
-    github: null,
-    video: null,
-  },
-  {
-    id: "enterprise-data-lake",
-    title: "Enterprise Data Lake",
-    atWork: false,
-    desc: [
-      "High-throughput CDC pipeline: PostgreSQL WAL → Debezium → Kafka (KRaft) → PySpark → Iceberg",
-      "Bronze / Silver / Gold medallion on MinIO with Nessie catalog",
-      "Implemented stateful lifecycle engine tracking 10+ domain state transitions",
-      "StarRocks OLAP for sub-second analytical queries",
-      "Streamlit + Plotly dashboard, FastAPI backend, 15 Docker services",
-    ],
-    tags: ["PySpark", "Kafka", "Debezium", "Iceberg", "Nessie", "StarRocks", "FastAPI", "Docker"],
-    metrics: ["3-Layer Medallion", "15 Docker Services", "High-Throughput CDC"],
-    github: "https://github.com/Mayank-Bansal24/Datalake",
-    video: null,
-  },
-  {
     id: "backup",
     title: "Backup Utility",
-    atWork: false,
-    desc: [
-      "Privacy-focused backup utility in C++ with modular OOP architecture",
-      "Git commit metadata parsing for incremental sync — only modified files transferred",
-      "Firebase Remote Storage for encrypted cloud backup with conflict resolution and restore",
-    ],
-    tags: ["C++", "OOP", "Firebase", "Git"],
-    metrics: ["Encrypted Storage", "Incremental Sync"],
+    desc: "A C++ command-line tool that reads Git commit metadata and transfers only the files that changed. You choose the scope and retention, and backups are encrypted in Firebase with conflict resolution and restore.",
+    tools: ["C++", "Firebase", "Git"],
     github: "https://github.com/Mayank-Bansal24/Backup_utility",
-    video: `${import.meta.env.BASE_URL}backup_utility_demo.mp4`,
+    video: asset("backup_utility_demo.mp4"),
+    poster: asset("poster-backup.webp"),
   },
   {
     id: "chatx",
     title: "Chatx",
-    atWork: false,
-    desc: [
-      "Live chat application with user registration, login, messaging, and avatar customisation",
-      "WebSockets for instant communication, MongoDB for persistence",
-      "React.js frontend with one-time login via browser local storage",
-    ],
-    tags: ["Node.js", "React.js", "MongoDB", "Socket.io", "Express.js"],
-    metrics: ["Instant Messaging", "WebSocket Architecture"],
+    desc: "A live chat app with accounts, avatars and instant messaging over WebSockets. Messages persist in MongoDB, and you only log in once.",
+    tools: ["Node.js", "React", "MongoDB", "Socket.io", "Express"],
     github: "https://github.com/Mayank-Bansal24/Chatx",
-    video: `${import.meta.env.BASE_URL}chatx_demo.mp4`,
+    video: asset("chatx_demo.mp4"),
+    poster: asset("poster-chatx.webp"),
   },
   {
     id: "stocks",
     title: "YourStocks Bot",
-    atWork: false,
-    desc: [
-      "Live stock monitoring bot in Python with configurable price threshold alerts",
-      "Telegram Bot integration for instant push notifications",
-      "Command interface to manage watchlist conditions",
-    ],
-    tags: ["Python", "Telegram API", "Market Data"],
-    metrics: ["Instant Alerts", "Telegram Integration"],
+    desc: "A Telegram bot that watches live stock prices and messages you when one crosses your threshold. The watchlist is managed with chat commands.",
+    tools: ["Python", "Telegram API"],
     github: "https://github.com/Mayank-Bansal24/Yourstocks_bot",
-    video: `${import.meta.env.BASE_URL}yourstocks_bot_demo.mp4`,
+    video: asset("yourstocks_bot_demo.mp4"),
+    poster: asset("poster-stocks.webp"),
   },
 ];
 
-
-export const skills = [
-  {
-    category: "Languages",
-    items: ["Python", "Java", "JavaScript / TypeScript", "C++", "SQL", "Groovy"],
-  },
-  {
-    category: "AI & LLM",
-    items: [
-      "LangChain", "LangGraph", "RAG Pipelines",
-      "Model Context Protocol (MCP)", "Milvus",
-      "BAAI BGE Embeddings", "Prompt Engineering", "LLM Guardrails",
-    ],
-  },
-  {
-    category: "Data Engineering",
-    items: [
-      "Apache Kafka", "Kafka Streams", "Apache Avro",
-      "Spark Structured Streaming", "Apache Iceberg",
-      "Debezium (CDC)", "Nessie", "StarRocks", "MinIO", "PostgreSQL",
-    ],
-  },
-  {
-    category: "Backend & Infrastructure",
-    items: [
-      "Spring Boot", "FastAPI", "Apache Camel", "AtlasMap",
-      "Node.js", "Django", "Redis", "DynamoDB", "Docker",
-    ],
-  },
-  {
-    category: "Cloud & DevOps",
-    items: [
-      "OpenShift / Kubernetes", "GitHub Actions",
-      "AWS (Lambda · API Gateway · Cognito)",
-      "Keycloak OIDC", "Infisical Vault", "OpenTelemetry",
-    ],
-  },
-  {
-    category: "Frontend",
-    items: ["React.js", "Next.js", "HTML", "CSS", "Vite"],
-    supplementary: true,
-  },
-];
+export const education = {
+  institution: "Indian Institute of Technology, Mandi",
+  degree: "B.Tech in Computer Science and Engineering, with a minor in Management",
+  period: "December 2020 to May 2024",
+  cgpa: "8.17",
+};
 
 export const achievements = [
-  {
-    id: "cf",
-    type: "cp",
-    platform: "Codeforces",
-    rating: 1514,
-    rank: "Specialist",
-    highlights: ["Rank 167 / 11,460 participants in a contest", "Codeforces Specialist rating"],
-    link: "https://codeforces.com/profile/Mayank_Bansal",
-    linkText: "View Profile →",
-    colorClass: "cf-card",
-    badgeClass: "specialist",
-    badgeText: "Specialist",
-  },
-  {
-    id: "cc",
-    type: "cp",
-    platform: "CodeChef",
-    rating: 1809,
-    rank: "4 Star",
-    highlights: ["Global Rank 121 — July Cook-Off 2022 Div 2", "Top 0.5% globally"],
-    link: "https://www.codechef.com/users/mayank_2402",
-    linkText: "View Profile →",
-    colorClass: "cc-card",
-    badgeClass: "star4",
-    badgeText: "4★",
-  },
-  {
-    id: "icpc",
-    type: "milestone",
-    title: "ICPC Asia Amritapuri — Pre-Regional Round",
-    rankDisplay: "Rank 176",
-    sub: "Team: Accidental Derangement · September 2022",
-    link: "https://webfiles.amrita.edu/2022/09/ICPC-Asia-Amritapuri-Preliminary-Rank-List-2021.pdf",
-    linkText: "Verify →",
-  },
-  {
-    id: "kickstart",
-    type: "milestone",
-    title: "Google Kickstart 2022 — Round C",
-    rankDisplay: "Global Rank 2534",
-    sub: "Competed among hundreds of thousands globally",
-  },
+  { id: "cc", name: "CodeChef", score: "1809", detail: "Rating, 4 star. Global rank 121 in the July 2022 Cook-Off (Div 2), top 0.5% globally.", link: personal.codechef, linkText: "CodeChef profile" },
+  { id: "cf", name: "Codeforces", score: "1514", detail: "Maximum rating, Specialist. Placed 167th of 11,460 in a contest.", link: personal.codeforces, linkText: "Codeforces profile" },
+  { id: "icpc", name: "ICPC Asia Amritapuri", score: "176th", detail: "Preliminary regional round 2021, with team Accidental Derangement.", link: "https://webfiles.amrita.edu/2022/09/ICPC-Asia-Amritapuri-Preliminary-Rank-List-2021.pdf", linkText: "Rank list (PDF)" },
+];
+
+export const otherContests = "Also ranked 2534th globally in Google Kick Start 2022, Round C.";
+
+export const skills = [
+  { category: "Data engineering", items: ["Kafka", "Kafka Streams", "Avro", "Spark Structured Streaming", "PySpark", "Iceberg", "Debezium", "Nessie", "StarRocks", "MinIO", "PostgreSQL"] },
+  { category: "AI and LLMs", items: ["LangChain", "LangGraph", "RAG pipelines", "Model Context Protocol", "Milvus", "pgvector", "BGE embeddings", "Prompt engineering", "LLM guardrails"] },
+  { category: "Languages", items: ["Python", "Java", "JavaScript and TypeScript", "C++", "SQL", "Groovy"] },
+  { category: "Backend", items: ["Spring Boot", "FastAPI", "Apache Camel", "AtlasMap", "Node.js", "Django", "Redis", "DynamoDB", "Docker", "JUnit 5", "Mockito"] },
+  { category: "Cloud and DevOps", items: ["OpenShift and Kubernetes", "GitHub Actions", "AWS DMS, Lambda, API Gateway and Cognito", "Keycloak OIDC", "Infisical Vault", "OpenTelemetry"] },
+  { category: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "Vite"] },
 ];
